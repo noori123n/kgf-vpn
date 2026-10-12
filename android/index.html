@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>KGF VPN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f5f7ff;font-family:Arial,sans-serif}
+main{max-width:480px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px;color:#54f5a5}
+.tag{font-size:12px;color:#a5b2c9}
+.card{background:#111b2c;border:1px solid #23334b;border-radius:20px;padding:20px;margin-top:20px}
+.status{text-align:center;padding:28px 0}
+.orb{width:125px;height:125px;margin:15px auto;border-radius:50%;border:2px solid #2d8b72;display:grid;place-items:center;box-shadow:0 0 35px #1a785533}
+.orb span{font-size:45px;color:#54f5a5}
+h2{font-size:20px;margin:8px 0}
+p{color:#9baac2;font-size:13px;line-height:1.9}
+button,select{width:100%;border:0;border-radius:13px;padding:15px;font-size:15px}
+button{background:#54f5a5;color:#07130f;font-weight:bold;margin-top:12px}
+button.secondary{background:#1b2940;color:#fff;border:1px solid #344760}
+select{background:#0b1423;color:white;border:1px solid #344760;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#0b1423;border-radius:12px;padding:14px}
+.stat small{color:#9baac2}
+.stat strong{display:block;margin-top:8px}
+.item{padding:14px 0;border-bottom:1px solid #28364b}
+.item:last-child{border:0}
+footer{text-align:center;color:#687991;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="logo">KGF VPN</div>
+<div class="tag">SECURE CONNECTION</div>
+</div>
+<div>🛡️</div>
+</header>
+
+<section class="card status">
+<div class="tag">وضعیت اتصال</div>
+<div class="orb"><span>⌁</span></div>
+<h2 id="status">قطع شده</h2>
+<p id="message">برای اتصال، ابتدا یک پروفایل معتبر وارد کن.</p>
+<button id="connect">بررسی و اتصال</button>
+</section>
+
+<section class="card">
+<h2>🌐 انتخاب پروفایل</h2>
+<select id="profile">
+<option value="">انتخاب پروفایل</option>
+<option>OpenVPN (.ovpn)</option>
+<option>WireGuard</option>
+</select>
+<button class="secondary" id="import">واردکردن فایل کانفیگ</button>
+<input id="file" type="file" accept=".ovpn,.conf" hidden>
+<p id="filename">هنوز فایلی انتخاب نشده است.</p>
+</section>
+
+<section class="card">
+<h2>📡 دسته‌بندی سرورها</h2>
+<div class="item">🇮🇷 همراه اول <span class="tag">نیازمند کانفیگ معتبر</span></div>
+<div class="item">🇮🇷 ایرانسل <span class="tag">نیازمند کانفیگ معتبر</span></div>
+<div class="item">🇮🇷 رایتل <span class="tag">نیازمند کانفیگ معتبر</span></div>
+<p>نام اپراتور به معنی تضمین اتصال یا رایگان‌بودن اینترنت نیست.</p>
+</section>
+
+<section class="card">
+<h2>📊 آمار اتصال</h2>
+<div class="grid">
+<div class="stat"><small>مدت اتصال</small><strong id="duration">00:00:00</strong></div>
+<div class="stat"><small>ترافیک</small><strong>—</strong></div>
+</div>
+<p>آمار واقعی پس از اتصال موتور VPN نمایش داده می‌شود.</p>
+</section>
+
+<footer>KGF VPN · نسخهٔ آزمایشی رابط کاربری</footer>
+</main>
+
+<script>
+const fileInput=document.getElementById('file');
+const filename=document.getElementById('filename');
+const connect=document.getElementById('connect');
+
+document.getElementById('import').onclick=()=>fileInput.click();
+
+fileInput.onchange=()=>{
+ const f=fileInput.files[0];
+ if(!f)return;
+ filename.textContent='فایل انتخاب شد: '+f.name;
+ document.getElementById('message').textContent=
+ 'فایل انتخاب شده؛ موتور VPN هنوز نصب نشده است.';
+};
+
+connect.onclick=()=>{
+ document.getElementById('status').textContent='موتور VPN فعال نیست';
+ document.getElementById('message').textContent=
+ 'این نسخه فعلاً رابط آزمایشی است و اتصال واقعی برقرار نمی‌کند.';
+};
+</script>
+</body>
+</html>
