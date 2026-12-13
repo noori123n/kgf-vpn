@@ -53,11 +53,15 @@ footer{text-align:center;color:#687991;font-size:11px;padding:25px}
 <h2>🌐 انتخاب پروفایل</h2>
 <select id="profile">
 <option value="">انتخاب پروفایل</option>
-<option>OpenVPN (.ovpn)</option>
-<option>WireGuard</option>
+<option value="hiddify">Hiddify (لینک اشتراک)</option>
+<option value="wireguard">WireGuard (.conf)</option>
+<option value="openvpn">OpenVPN (.ovpn)</option>
 </select>
+<p id="profileHelp">ابتدا نوع پروفایل را انتخاب کن.</p>
 <button class="secondary" id="import">واردکردن فایل کانفیگ</button>
-<input id="file" type="file" accept=".ovpn,.conf" hidden>
+<button class="secondary" id="importLink">واردکردن لینک اشتراک Hiddify</button>
+<input id="subscription" type="url" placeholder="لینک اشتراک Hiddify" hidden>
+<input id="file" type="file" accept=".ovpn,.conf,.txt" hidden>
 <p id="filename">هنوز فایلی انتخاب نشده است.</p>
 </section>
 
@@ -85,6 +89,37 @@ footer{text-align:center;color:#687991;font-size:11px;padding:25px}
 const fileInput=document.getElementById('file');
 const filename=document.getElementById('filename');
 const connect=document.getElementById('connect');
+const profile=document.getElementById('profile');
+const profileHelp=document.getElementById('profileHelp');
+const importLink=document.getElementById('importLink');
+const subscription=document.getElementById('subscription');
+
+profile.onchange=()=>{
+ const type=profile.value;
+ fileInput.value='';
+ subscription.value='';
+ filename.textContent='هنوز فایلی انتخاب نشده است.';
+ subscription.hidden=type!=='hiddify';
+ importLink.hidden=type!=='hiddify';
+ fileInput.accept=type==='wireguard'?'.conf':type==='openvpn'?'.ovpn':'.conf,.ovpn,.txt';
+ profileHelp.textContent=type==='hiddify'
+  ?'لینک اشتراک Hiddify را وارد کن یا فایل سازگار انتخاب کن.'
+  :type==='wireguard'
+  ?'فایل WireGuard با پسوند .conf را انتخاب کن.'
+  :type==='openvpn'
+  ?'فایل OpenVPN با پسوند .ovpn را انتخاب کن.'
+  :'ابتدا نوع پروفایل را انتخاب کن.';
+};
+
+importLink.onclick=()=>{
+ subscription.hidden=false;
+ subscription.focus();
+};
+
+subscription.onchange=()=>{
+ document.getElementById('message').textContent=
+  'لینک وارد شده؛ اتصال واقعی هنوز پیاده‌سازی نشده است.';
+};
 
 document.getElementById('import').onclick=()=>fileInput.click();
 
